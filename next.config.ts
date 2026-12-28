@@ -3,6 +3,21 @@ import type { NextConfig } from 'next'
 const nextConfig: NextConfig = {
 	poweredByHeader: false,
 	compress: true,
+	async redirects() {
+		return [
+			{
+				source: '/:path*',
+				has: [
+					{
+						type: 'host',
+						value: 'www.freeqrcode.patmac.ca',
+					},
+				],
+				destination: 'https://freeqrcode.patmac.ca/:path*',
+				permanent: true,
+			},
+		]
+	},
 	async headers() {
 		return [
 			{
