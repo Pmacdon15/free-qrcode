@@ -45,10 +45,11 @@ export default function RootLayout({
 	children: React.ReactNode
 }>) {
 	return (
-		<html lang="en">
-			<body
-				className={`${geistSans.variable} ${geistMono.variable} antialiased`}
-			>
+		<html
+			className={`${geistSans.variable} ${geistMono.variable}`}
+			lang="en"
+		>
+			<body className="bg-paper font-sans text-ink antialiased selection:bg-accent/15 selection:text-ink">
 				{children}
 				<Analytics />
 			</body>
