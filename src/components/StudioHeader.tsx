@@ -1,8 +1,13 @@
+import Link from 'next/link'
+
 export function StudioHeader() {
 	return (
 		<header className="border-hairline border-b bg-paper">
 			<div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-x-6 gap-y-2 px-5 py-4 sm:px-8">
-				<div className="flex items-center gap-3">
+				<Link
+					className="flex items-center gap-3 rounded-md text-ink transition-opacity hover:opacity-80"
+					href="/"
+				>
 					<span
 						aria-hidden="true"
 						className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-md border border-hairline-strong bg-surface text-ink"
@@ -99,10 +104,10 @@ export function StudioHeader() {
 							/>
 						</svg>
 					</span>
-					<h1 className="font-semibold text-[1.0625rem] text-ink tracking-[-0.02em]">
+					<span className="font-semibold text-[1.0625rem] text-ink tracking-[-0.02em]">
 						Free QR Code
-					</h1>
-				</div>
+					</span>
+				</Link>
 				<p className="text-ink-secondary text-xs sm:text-[0.8125rem]">
 					Free · No login · Runs in your browser
 				</p>
