@@ -122,7 +122,7 @@ export default function QrCodeWithLogoPage() {
 				<QrWorkbench />
 
 				<div className="mt-12 flex flex-col gap-6 border-hairline border-t pt-12">
-					<section className="studio-panel rounded-xl p-6 sm:p-8">
+					<section className="studio-panel below-fold-section rounded-xl p-6 sm:p-8">
 						<h2 className="font-semibold text-ink text-xl tracking-[-0.02em] sm:text-2xl">
 							Best Practices for Scannable Logo QR Codes
 						</h2>
