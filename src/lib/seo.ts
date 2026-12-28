@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 
-export const SITE_URL = 'https://www.freeqrcode.patmac.ca'
+export const SITE_URL = 'https://freeqrcode.patmac.ca'
 export const SITE_NAME = 'Free QR Code Generator'
 export const SITE_SHORT_NAME = 'Free QR Code'
 export const SITE_TAGLINE = 'No Login, No Sign-Up, Never Expires'
