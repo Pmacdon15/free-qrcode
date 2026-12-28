@@ -1,4 +1,5 @@
 import { Analytics } from '@vercel/analytics/next'
+import { SpeedInsights } from '@vercel/speed-insights/next'
 import type { Metadata, Viewport } from 'next'
 import { Geist, Geist_Mono } from 'next/font/google'
 import {
@@ -15,11 +16,14 @@ import './globals.css'
 const geistSans = Geist({
 	variable: '--font-geist-sans',
 	subsets: ['latin'],
+	display: 'swap',
 })
 
 const geistMono = Geist_Mono({
 	variable: '--font-geist-mono',
 	subsets: ['latin'],
+	display: 'swap',
+	preload: false,
 })
 
 export const viewport: Viewport = {
@@ -82,6 +86,7 @@ export default function RootLayout({
 			<body className="bg-paper font-sans text-ink antialiased selection:bg-accent/15 selection:text-ink">
 				{children}
 				<Analytics />
+				<SpeedInsights />
 			</body>
 		</html>
 	)

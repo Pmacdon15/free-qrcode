@@ -73,7 +73,7 @@ export function HowToSection({
 	steps: readonly HowToStep[]
 }) {
 	return (
-		<section className="studio-panel rounded-xl p-6 sm:p-8">
+		<section className="studio-panel below-fold-section rounded-xl p-6 sm:p-8">
 			<h2 className="font-semibold text-ink text-xl tracking-[-0.02em] sm:text-2xl">
 				{heading}
 			</h2>
@@ -115,7 +115,7 @@ export function FaqSection({
 	return (
 		<section
 			aria-labelledby="faq-heading"
-			className="studio-panel rounded-xl p-6 sm:p-8"
+			className="studio-panel below-fold-section rounded-xl p-6 sm:p-8"
 		>
 			<h2
 				className="font-semibold text-ink text-xl tracking-[-0.02em] sm:text-2xl"
@@ -147,7 +147,7 @@ export function SeoContent() {
 	return (
 		<div className="mt-12 flex flex-col gap-6 border-hairline border-t pt-12">
 			{/* Why Free Static QR Codes Matter */}
-			<section className="studio-panel rounded-xl p-6 sm:p-8">
+			<section className="studio-panel below-fold-section rounded-xl p-6 sm:p-8">
 				<h2 className="font-semibold text-ink text-xl tracking-[-0.02em] sm:text-2xl">
 					Why Free, No-Login Static QR Codes Matter
 				</h2>
@@ -249,7 +249,7 @@ export function SeoContent() {
 			/>
 
 			{/* Popular Use Cases */}
-			<section className="studio-panel rounded-xl p-6 sm:p-8">
+			<section className="studio-panel below-fold-section rounded-xl p-6 sm:p-8">
 				<h2 className="font-semibold text-ink text-xl tracking-[-0.02em] sm:text-2xl">
 					Popular Ways to Use Free QR Codes
 				</h2>

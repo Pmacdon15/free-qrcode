@@ -68,6 +68,12 @@ body {
 	box-shadow: 0 1px 2px rgb(23 22 20 / 0.04);
 }
 
+/* Defer layout and paint for strictly below-the-fold sections */
+.below-fold-section {
+	contain-intrinsic-size: auto none auto 360px;
+	content-visibility: auto;
+}
+
 /* Native color picker normalization */
 .color-swatch-input {
 	padding: 0;

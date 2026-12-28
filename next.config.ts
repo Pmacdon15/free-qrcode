@@ -3,6 +3,9 @@ import type { NextConfig } from 'next'
 const nextConfig: NextConfig = {
 	poweredByHeader: false,
 	compress: true,
+	experimental: {
+		inlineCss: true,
+	},
 	async redirects() {
 		return [
 			{
