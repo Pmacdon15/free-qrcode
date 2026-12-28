@@ -25,11 +25,11 @@ const QR_MATRIX: readonly (readonly number[])[] = [
 	[1, 1, 1, 1, 1, 0, 1, 0, 1, 0, 1, 1, 1],
 ]
 
-const FEATURE_PILLS = [
-	'Custom Colors',
-	'Add Your Logo',
-	'Instant PNG',
-	'100% Private',
+const FEATURE_SPECS = [
+	'PNG & SVG',
+	'Custom Logo',
+	'Contrast Check',
+	'100% Local',
 ]
 
 export function renderSocialImage() {
@@ -42,9 +42,8 @@ export function renderSocialImage() {
 				alignItems: 'center',
 				justifyContent: 'space-between',
 				padding: '64px 72px',
-				background:
-					'linear-gradient(135deg, #0f0f23 0%, #17153b 52%, #0f172a 100%)',
-				color: '#ffffff',
+				background: '#f6f4ef',
+				color: '#171614',
 				fontFamily:
 					'system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
 				position: 'relative',
@@ -54,26 +53,21 @@ export function renderSocialImage() {
 				style={{
 					display: 'flex',
 					flexDirection: 'column',
-					maxWidth: '660px',
+					maxWidth: '650px',
 					gap: '22px',
 				}}
 			>
 				<div
 					style={{
 						display: 'flex',
-						alignItems: 'center',
-						alignSelf: 'flex-start',
-						padding: '10px 20px',
-						borderRadius: '9999px',
-						background: 'rgba(139, 92, 246, 0.22)',
-						border: '1px solid rgba(167, 139, 250, 0.45)',
-						color: '#ddd6fe',
-						fontSize: '20px',
+						fontSize: '18px',
 						fontWeight: 700,
-						letterSpacing: '0.08em',
+						letterSpacing: '0.12em',
+						color: '#1d4ed8',
+						textTransform: 'uppercase',
 					}}
 				>
-					100% FREE · STATIC QR CODES
+					STATIC QR STUDIO · FREE FOREVER
 				</div>
 
 				<div
@@ -81,50 +75,50 @@ export function renderSocialImage() {
 						display: 'flex',
 						flexDirection: 'column',
 						fontSize: '64px',
-						fontWeight: 800,
-						lineHeight: 1.08,
-						letterSpacing: '-0.03em',
-						color: '#ffffff',
+						fontWeight: 700,
+						lineHeight: 1.06,
+						letterSpacing: '-0.035em',
+						color: '#171614',
 					}}
 				>
 					<span>Free QR Code</span>
-					<span style={{ color: '#a78bfa' }}>Generator</span>
+					<span>Generator</span>
 				</div>
 
 				<div
 					style={{
 						display: 'flex',
-						fontSize: '28px',
-						fontWeight: 600,
-						color: '#67e8f9',
+						fontSize: '26px',
+						fontWeight: 500,
+						color: '#5c5850',
 					}}
 				>
-					No Login · No Sign-Up · Never Expires
+					No login · No sign-up · Never expires
 				</div>
 
 				<div
 					style={{
 						display: 'flex',
 						flexWrap: 'wrap',
-						gap: '12px',
+						gap: '10px',
 						marginTop: '6px',
 					}}
 				>
-					{FEATURE_PILLS.map((pill) => (
+					{FEATURE_SPECS.map((spec) => (
 						<div
-							key={pill}
+							key={spec}
 							style={{
 								display: 'flex',
-								padding: '10px 18px',
-								borderRadius: '12px',
-								background: 'rgba(255, 255, 255, 0.08)',
-								border: '1px solid rgba(255, 255, 255, 0.16)',
-								fontSize: '20px',
-								color: '#e2e8f0',
+								padding: '9px 16px',
+								borderRadius: '8px',
+								background: '#ffffff',
+								border: '1px solid #d6d0c4',
+								fontSize: '18px',
+								color: '#171614',
 								fontWeight: 500,
 							}}
 						>
-							{pill}
+							{spec}
 						</div>
 					))}
 				</div>
@@ -132,9 +126,9 @@ export function renderSocialImage() {
 				<div
 					style={{
 						display: 'flex',
-						marginTop: '12px',
-						fontSize: '22px',
-						color: '#94a3b8',
+						marginTop: '14px',
+						fontSize: '20px',
+						color: '#6e6a61',
 						fontWeight: 500,
 					}}
 				>
@@ -145,13 +139,14 @@ export function renderSocialImage() {
 			<div
 				style={{
 					display: 'flex',
+					flexDirection: 'column',
 					alignItems: 'center',
-					justifyContent: 'center',
-					padding: '28px',
-					borderRadius: '36px',
+					gap: '16px',
+					padding: '32px',
+					borderRadius: '20px',
 					background: '#ffffff',
-					boxShadow: '0 24px 60px rgba(139, 92, 246, 0.35)',
-					border: '4px solid rgba(139, 92, 246, 0.5)',
+					border: '1px solid #d6d0c4',
+					boxShadow: '0 10px 30px rgba(23, 22, 20, 0.08)',
 				}}
 			>
 				<div
@@ -175,22 +170,29 @@ export function renderSocialImage() {
 									style={{
 										width: '20px',
 										height: '20px',
-										borderRadius: '4px',
+										borderRadius: '2px',
 										background: cell
-											? rowIndex < 5 && colIndex < 5
-												? '#7c3aed'
-												: rowIndex < 5 && colIndex > 7
-													? '#2563eb'
-													: rowIndex > 7 &&
-															colIndex < 5
-														? '#0891b2'
-														: '#0f172a'
+											? '#171614'
 											: 'transparent',
 									}}
 								/>
 							))}
 						</div>
 					))}
+				</div>
+				<div
+					style={{
+						display: 'flex',
+						width: '100%',
+						justifyContent: 'space-between',
+						fontSize: '14px',
+						color: '#6e6a61',
+						paddingTop: '8px',
+						borderTop: '1px solid #e2ddd4',
+					}}
+				>
+					<span>ECC H · 30%</span>
+					<span>STATIC</span>
 				</div>
 			</div>
 		</div>,

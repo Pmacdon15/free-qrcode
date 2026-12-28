@@ -73,25 +73,29 @@ export function HowToSection({
 	steps: readonly HowToStep[]
 }) {
 	return (
-		<section className="glass rounded-3xl p-6 sm:p-8">
-			<h2 className="font-bold text-2xl text-white sm:text-3xl">
+		<section className="studio-panel rounded-xl p-6 sm:p-8">
+			<h2 className="font-semibold text-ink text-xl tracking-[-0.02em] sm:text-2xl">
 				{heading}
 			</h2>
-			{intro && <p className="mt-2 text-gray-300">{intro}</p>}
+			{intro && (
+				<p className="mt-2 text-ink-secondary text-sm sm:text-base">
+					{intro}
+				</p>
+			)}
 			<ol className="mt-6 grid gap-4 sm:grid-cols-3">
 				{steps.map((step, index) => (
 					<li
-						className="glass rounded-2xl p-5"
+						className="rounded-lg border border-hairline bg-paper/60 p-5"
 						id={`step-${index + 1}`}
 						key={step.name}
 					>
-						<span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-purple-500/25 font-bold text-purple-200 text-sm">
-							{index + 1}
+						<span className="inline-flex h-7 w-7 items-center justify-center rounded-md border border-hairline-strong bg-surface font-mono font-semibold text-ink text-xs">
+							0{index + 1}
 						</span>
-						<h3 className="mt-3 font-semibold text-lg text-white">
+						<h3 className="mt-3 font-semibold text-base text-ink tracking-[-0.01em]">
 							{step.name}
 						</h3>
-						<p className="mt-2 text-gray-300 text-sm leading-relaxed">
+						<p className="mt-1.5 text-ink-secondary text-sm leading-relaxed">
 							{step.text}
 						</p>
 					</li>
@@ -111,28 +115,25 @@ export function FaqSection({
 	return (
 		<section
 			aria-labelledby="faq-heading"
-			className="glass rounded-3xl p-6 sm:p-8"
+			className="studio-panel rounded-xl p-6 sm:p-8"
 		>
 			<h2
-				className="font-bold text-2xl text-white sm:text-3xl"
+				className="font-semibold text-ink text-xl tracking-[-0.02em] sm:text-2xl"
 				id="faq-heading"
 			>
 				{heading}
 			</h2>
-			<div className="mt-6 flex flex-col gap-3">
+			<div className="mt-5 divide-y divide-hairline border-hairline border-y">
 				{faqs.map((faq) => (
-					<details
-						className="group glass rounded-2xl transition-colors open:border-purple-400/30"
-						key={faq.question}
-					>
-						<summary className="flex cursor-pointer list-none items-center gap-3 p-5 font-medium text-base text-white focus-visible:rounded-2xl focus-visible:outline-2 focus-visible:outline-purple-400 focus-visible:outline-offset-2 [&::-webkit-details-marker]:hidden">
+					<details className="group" key={faq.question}>
+						<summary className="flex cursor-pointer list-none items-center gap-3 py-4 font-medium text-[0.9375rem] text-ink transition-colors hover:text-accent focus-visible:rounded-md [&::-webkit-details-marker]:hidden">
 							<ChevronRight
 								aria-hidden="true"
-								className="h-5 w-5 shrink-0 text-purple-300 transition-transform duration-200 group-open:rotate-90"
+								className="h-4 w-4 shrink-0 text-ink-muted transition-transform duration-150 group-open:rotate-90 group-open:text-ink"
 							/>
 							<span>{faq.question}</span>
 						</summary>
-						<div className="px-5 pt-0 pb-5 pl-13 text-gray-300 text-sm leading-relaxed">
+						<div className="pb-4 pl-7 text-ink-secondary text-sm leading-relaxed">
 							<p>{faq.answer}</p>
 						</div>
 					</details>
@@ -144,19 +145,19 @@ export function FaqSection({
 
 export function SeoContent() {
 	return (
-		<div className="mt-16 flex w-full max-w-4xl flex-col gap-10">
+		<div className="mt-12 flex flex-col gap-6 border-hairline border-t pt-12">
 			{/* Why Free Static QR Codes Matter */}
-			<section className="glass rounded-3xl p-6 sm:p-8">
-				<h2 className="font-bold text-2xl text-white sm:text-3xl">
+			<section className="studio-panel rounded-xl p-6 sm:p-8">
+				<h2 className="font-semibold text-ink text-xl tracking-[-0.02em] sm:text-2xl">
 					Why Free, No-Login Static QR Codes Matter
 				</h2>
-				<div className="mt-4 space-y-4 text-base text-gray-300 leading-relaxed">
+				<div className="mt-3 max-w-3xl space-y-3.5 text-ink-secondary text-sm leading-relaxed sm:text-[0.9375rem]">
 					<p>
 						Search for a &ldquo;free QR code generator&rdquo; and
 						you will run into a frustrating trap: sites that let you
 						design a code, ask you to create an account at download,
 						and quietly wrap your link inside a{' '}
-						<strong className="font-semibold text-white">
+						<strong className="font-semibold text-ink">
 							dynamic redirect URL
 						</strong>
 						. Two weeks later—after you have already printed flyers,
@@ -166,7 +167,7 @@ export function SeoContent() {
 					</p>
 					<p>
 						This generator builds{' '}
-						<strong className="font-semibold text-white">
+						<strong className="font-semibold text-ink">
 							true static QR codes
 						</strong>{' '}
 						directly in your browser. Your destination URL is
@@ -174,14 +175,14 @@ export function SeoContent() {
 						intermediaries, zero tracking, and zero expiration. Want
 						to dig deeper? Read our guide on{' '}
 						<Link
-							className="text-purple-300 underline decoration-purple-400/50 underline-offset-4 hover:text-purple-200"
+							className="text-ink underline decoration-hairline-strong underline-offset-4 transition-colors hover:text-accent hover:decoration-accent"
 							href="/permanent-qr-code"
 						>
 							permanent static QR codes that never expire
 						</Link>{' '}
 						or learn how to make a{' '}
 						<Link
-							className="text-purple-300 underline decoration-purple-400/50 underline-offset-4 hover:text-purple-200"
+							className="text-ink underline decoration-hairline-strong underline-offset-4 transition-colors hover:text-accent hover:decoration-accent"
 							href="/qr-code-with-logo"
 						>
 							free QR code with your own logo
@@ -197,40 +198,40 @@ export function SeoContent() {
 							and free trial dynamic redirect QR generators
 						</caption>
 						<thead>
-							<tr className="border-white/15 border-b text-gray-200">
+							<tr className="border-hairline-strong border-b text-ink-muted text-xs uppercase tracking-[0.06em]">
 								<th
-									className="py-3 pr-4 font-semibold"
+									className="py-3 pr-4 font-medium"
 									scope="col"
 								>
 									Feature
 								</th>
 								<th
-									className="px-4 py-3 font-semibold text-cyan-300"
+									className="px-4 py-3 font-semibold text-ink"
 									scope="col"
 								>
 									This Free Static Generator
 								</th>
 								<th
-									className="py-3 pl-4 font-semibold text-gray-400"
+									className="py-3 pl-4 font-medium"
 									scope="col"
 								>
 									&ldquo;Free Trial&rdquo; Dynamic Generators
 								</th>
 							</tr>
 						</thead>
-						<tbody className="divide-y divide-white/10">
+						<tbody className="divide-y divide-hairline">
 							{COMPARISON_ROWS.map((row) => (
 								<tr key={row.feature}>
 									<th
-										className="py-3 pr-4 font-medium text-white"
+										className="py-3 pr-4 font-medium text-ink"
 										scope="row"
 									>
 										{row.feature}
 									</th>
-									<td className="px-4 py-3 text-gray-200">
+									<td className="px-4 py-3 font-medium text-ink">
 										{row.ours}
 									</td>
-									<td className="py-3 pl-4 text-gray-400">
+									<td className="py-3 pl-4 text-ink-secondary">
 										{row.trial}
 									</td>
 								</tr>
@@ -248,22 +249,25 @@ export function SeoContent() {
 			/>
 
 			{/* Popular Use Cases */}
-			<section className="glass rounded-3xl p-6 sm:p-8">
-				<h2 className="font-bold text-2xl text-white sm:text-3xl">
+			<section className="studio-panel rounded-xl p-6 sm:p-8">
+				<h2 className="font-semibold text-ink text-xl tracking-[-0.02em] sm:text-2xl">
 					Popular Ways to Use Free QR Codes
 				</h2>
-				<p className="mt-2 text-gray-300">
-					Because every download is a clean PNG with Level H error
-					correction, these codes work reliably across both digital
-					screens and print materials.
+				<p className="mt-2 max-w-2xl text-ink-secondary text-sm sm:text-base">
+					Because every export is a crisp 1024px PNG or vector SVG
+					with Level H error correction, these codes work reliably
+					across both digital screens and print materials.
 				</p>
 				<ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
 					{USE_CASES.map((item) => (
-						<li className="glass rounded-2xl p-5" key={item.title}>
-							<h3 className="font-semibold text-base text-white">
+						<li
+							className="rounded-lg border border-hairline bg-paper/60 p-5"
+							key={item.title}
+						>
+							<h3 className="font-semibold text-[0.9375rem] text-ink tracking-[-0.01em]">
 								{item.title}
 							</h3>
-							<p className="mt-2 text-gray-300 text-sm leading-relaxed">
+							<p className="mt-1.5 text-ink-secondary text-sm leading-relaxed">
 								{item.description}
 							</p>
 						</li>

@@ -1,89 +1,140 @@
 @import "tailwindcss";
 
 :root {
-	--background: #0f0f23;
-	--foreground: #ffffff;
-	--primary: #8b5cf6;
-	--secondary: #3b82f6;
-	--accent: #06b6d4;
+	--paper: #f6f4ef;
+	--surface: #ffffff;
+	--well: #efece5;
+	--well-hover: #e8e3d9;
+	--hairline: #e2ddd4;
+	--hairline-strong: #c9c2b5;
+	--ink: #171614;
+	--ink-secondary: #5c5850;
+	--ink-muted: #6e6a61;
+	--accent: #1d4ed8;
+	--accent-soft: #eff4ff;
+	--status-good-ink: #166534;
+	--status-good-bg: #f0fdf4;
+	--status-good-border: #bbf7d0;
+	--status-caution-ink: #9a3412;
+	--status-caution-bg: #fff7ed;
+	--status-caution-border: #fed7aa;
+	--status-poor-ink: #991b1b;
+	--status-poor-bg: #fef2f2;
+	--status-poor-border: #fecaca;
+	color-scheme: light;
 }
 
 @theme inline {
-	--color-background: var(--background);
-	--color-foreground: var(--foreground);
-	--color-primary: var(--primary);
-	--color-secondary: var(--secondary);
+	--color-paper: var(--paper);
+	--color-surface: var(--surface);
+	--color-well: var(--well);
+	--color-well-hover: var(--well-hover);
+	--color-hairline: var(--hairline);
+	--color-hairline-strong: var(--hairline-strong);
+	--color-ink: var(--ink);
+	--color-ink-secondary: var(--ink-secondary);
+	--color-ink-muted: var(--ink-muted);
 	--color-accent: var(--accent);
+	--color-accent-soft: var(--accent-soft);
 	--font-sans: var(--font-geist-sans);
 	--font-mono: var(--font-geist-mono);
 }
 
+html {
+	scrollbar-gutter: stable;
+	color: var(--ink);
+	background-color: var(--paper);
+}
+
 body {
-	position: relative;
-	min-height: 100vh;
-	overflow-x: hidden;
+	min-block-size: 100dvh;
 	font-family: var(--font-geist-sans), system-ui, -apple-system, sans-serif;
-	color: var(--foreground);
-	background: var(--background);
+	line-height: 1.5;
+	color: var(--ink);
+	background-color: var(--paper);
+	text-rendering: optimizeLegibility;
 }
 
-body::before {
-	position: fixed;
-	top: 0;
-	left: 0;
-	z-index: -1;
-	width: 100%;
-	height: 100%;
-	content: "";
-	background-image: url("/bg-gradient.png");
-	background-repeat: no-repeat;
-	background-position: center;
-	background-size: cover;
-	opacity: 0.4;
+/* Keyboard focus rings across all interactive elements */
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+	outline: 2px solid var(--accent);
+	outline-offset: 2px;
 }
 
-body::after {
-	position: fixed;
-	top: 0;
-	left: 0;
-	z-index: -1;
-	width: 100%;
-	height: 100%;
-	content: "";
-	background:
-		radial-gradient(
-			circle at 20% 50%,
-			rgba(139, 92, 246, 0.15) 0%,
-			transparent 50%
-		),
-		radial-gradient(
-			circle at 80% 80%,
-			rgba(59, 130, 246, 0.15) 0%,
-			transparent 50%
-		);
-	animation: pulse 8s ease-in-out infinite;
+/* Studio card surface */
+.studio-panel {
+	background-color: var(--surface);
+	border: 1px solid var(--hairline);
+	box-shadow: 0 1px 2px rgb(23 22 20 / 0.04);
 }
 
-@keyframes pulse {
-	0%,
-	100% {
-		opacity: 1;
-	}
-	50% {
-		opacity: 0.6;
-	}
+/* Native color picker normalization */
+.color-swatch-input {
+	padding: 0;
+	overflow: clip;
+	-webkit-appearance: none;
+	appearance: none;
+	cursor: pointer;
+	forced-color-adjust: none;
+	background-color: transparent;
+	border: 1px solid var(--hairline-strong);
+	border-radius: 0.5rem;
 }
 
-/* Glassmorphism utility */
-.glass {
-	background: rgba(255, 255, 255, 0.05);
-	border: 1px solid rgba(255, 255, 255, 0.1);
-	backdrop-filter: blur(10px);
+.color-swatch-input::-webkit-color-swatch-wrapper {
+	padding: 0;
 }
 
-/* Smooth transitions */
-* {
+.color-swatch-input::-webkit-color-swatch {
+	border: none;
+	border-radius: 0.375rem;
+}
+
+.color-swatch-input::-moz-color-swatch {
+	border: none;
+	border-radius: 0.375rem;
+}
+
+/* Swatches preserve literal color in Forced Colors Mode */
+.swatch-literal {
+	forced-color-adjust: none;
+}
+
+/* Neutral transparency grid for uploaded logo thumbnails */
+.logo-checkerboard {
+	background-color: #ffffff;
+	background-image:
+		linear-gradient(45deg, #eae6de 25%, transparent 25%),
+		linear-gradient(-45deg, #eae6de 25%, transparent 25%),
+		linear-gradient(45deg, transparent 75%, #eae6de 75%),
+		linear-gradient(-45deg, transparent 75%, #eae6de 75%);
+	background-position:
+		0 0,
+		0 6px,
+		6px -6px,
+		-6px 0;
+	background-size: 12px 12px;
+}
+
+/* Tactile button press and transitions */
+.studio-interactive {
 	transition:
-		transform 0.2s ease,
-		box-shadow 0.2s ease;
+		background-color 150ms ease-out,
+		border-color 150ms ease-out,
+		color 150ms ease-out,
+		box-shadow 150ms ease-out,
+		transform 120ms ease-out;
+}
+
+.studio-interactive:active:not(:disabled) {
+	transform: scale(0.985);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.studio-interactive {
+		transition: none;
+	}
+	.studio-interactive:active:not(:disabled) {
+		transform: none;
+	}
 }

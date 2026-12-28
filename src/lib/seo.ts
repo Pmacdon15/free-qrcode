@@ -7,7 +7,7 @@ export const SITE_TAGLINE = 'No Login, No Sign-Up, Never Expires'
 export const SITE_DEFAULT_TITLE =
 	'Free QR Code Generator — No Login, Never Expires'
 export const SITE_DESCRIPTION =
-	'Create free static QR codes instantly with no login, no sign-up, and no expiration. Customize colors, add a logo, and download PNGs privately in your browser.'
+	'Create free static QR codes instantly with no login, no sign-up, and no expiration. Customize colors, add a logo, and download PNG or SVG privately in your browser.'
 export const SITE_AUTHOR = 'Patrick MacDonald'
 export const SITE_AUTHOR_URL = 'https://www.patmac.ca'
 
@@ -56,16 +56,16 @@ export interface FaqItem {
 
 export const HOME_HOW_TO_STEPS: readonly HowToStep[] = [
 	{
-		name: 'Enter your URL',
-		text: 'Paste or type any website address, menu link, or portfolio URL into the input field and click Generate (or press Enter).',
+		name: 'Enter your URL or text',
+		text: 'Paste or type any website address, menu link, email, phone number, or text into the content field—the live QR specimen updates as you type.',
 	},
 	{
 		name: 'Customize colors and optional logo',
-		text: 'Pick a quick style preset or choose custom foreground and background hex colors, and optionally upload a logo to place in the center with automatic high error correction.',
+		text: 'Pick a high-contrast studio preset or custom hex colors with the built-in scannability check, and optionally drop in a center logo with Level H error correction.',
 	},
 	{
-		name: 'Download your permanent PNG',
-		text: 'Click Download QR Code to save a crisp PNG directly from your browser—no account, no watermark, and no expiration date.',
+		name: 'Download PNG, SVG, or copy',
+		text: 'Save a high-resolution 1024px PNG for everyday sharing, a crisp vector SVG for print, or copy straight to your clipboard—no account, no watermark, and no expiration.',
 	},
 ]
 
@@ -76,7 +76,7 @@ export const HOME_FAQS: readonly FaqItem[] = [
 	},
 	{
 		question: 'Do I need to create an account or sign in?',
-		answer: 'No. There is no login, no email wall, and no sign-up required at any point—not even to customize colors, add a logo, or download your PNG.',
+		answer: 'No. There is no login, no email wall, and no sign-up required at any point—not even to customize colors, add a logo, or download high-resolution PNG and SVG files.',
 	},
 	{
 		question:
@@ -94,22 +94,22 @@ export const HOME_FAQS: readonly FaqItem[] = [
 	{
 		question:
 			'Can I use these QR codes for commercial print and marketing?',
-		answer: 'Yes. You can use the downloaded PNG QR codes freely on business cards, restaurant menus, product packaging, event posters, storefronts, and client projects with unlimited scans.',
+		answer: 'Yes. You can use the downloaded PNG and vector SVG QR codes freely on business cards, restaurant menus, product packaging, event posters, storefronts, and client projects with unlimited scans.',
 	},
 ]
 
 export const LOGO_HOW_TO_STEPS: readonly HowToStep[] = [
 	{
 		name: 'Enter the destination link',
-		text: 'Type or paste the URL you want people to visit when they scan your branded QR code and click Generate.',
+		text: 'Type or paste the URL you want people to visit when they scan your branded QR code—the preview updates live.',
 	},
 	{
 		name: 'Upload your logo and match brand colors',
-		text: 'Select a PNG, SVG, JPG, or WebP logo file in the Upload Logo box and pick foreground and background colors with strong contrast.',
+		text: 'Drag and drop or select a PNG, SVG, JPG, or WebP logo file and choose foreground and background colors verified by the live contrast check.',
 	},
 	{
-		name: 'Download and test-scan your branded QR code',
-		text: 'Download the PNG instantly without signing up, then point your phone camera at the image to confirm fast scanning before printing.',
+		name: 'Download PNG or SVG and test-scan',
+		text: 'Download a crisp 1024px PNG or vector SVG without signing up, then point your phone camera at the code to confirm fast scanning before printing.',
 	},
 ]
 
@@ -124,7 +124,7 @@ export const LOGO_FAQS: readonly FaqItem[] = [
 	},
 	{
 		question: 'Is adding a logo to a QR code free without signing up?',
-		answer: 'Yes. Uploading a custom logo, customizing foreground and background colors, and downloading the PNG are all completely free with no account, watermark, or scan limit.',
+		answer: 'Yes. Uploading a custom logo, customizing foreground and background colors, and downloading PNG or SVG files are all completely free with no account, watermark, or scan limit.',
 	},
 	{
 		question: 'Is my logo uploaded to your servers?',
@@ -135,15 +135,15 @@ export const LOGO_FAQS: readonly FaqItem[] = [
 export const PERMANENT_HOW_TO_STEPS: readonly HowToStep[] = [
 	{
 		name: 'Paste your final destination URL',
-		text: 'Enter the exact webpage, menu, booking page, or portfolio link you want encoded permanently and click Generate.',
+		text: 'Enter the exact webpage, menu, booking page, or portfolio link you want encoded permanently—the QR matrix updates immediately.',
 	},
 	{
-		name: 'Verify the static pattern and style it',
-		text: 'Customize colors or add a logo if you like. Because the generator encodes your link directly, no tracking redirect is added.',
+		name: 'Style it and check scannability',
+		text: 'Customize colors or add a logo if you like, and verify a strong contrast ratio. Because the generator encodes your link directly, no tracking redirect is added.',
 	},
 	{
 		name: 'Download and confirm the direct URL with your camera',
-		text: 'Download the PNG and scan it with your phone camera—you will see your own domain in the camera preview, confirming it will never expire.',
+		text: 'Download your PNG or vector SVG and scan it with your phone camera—you will see your own domain in the camera preview, confirming it will never expire.',
 	},
 ]
 
@@ -271,9 +271,9 @@ export function buildWebApplicationJsonLd(options?: {
 			'100% free static QR code generation',
 			'No login, account, or sign-up required',
 			'Permanent QR codes that never expire and have unlimited scans',
-			'Custom foreground and background colors with quick style presets',
+			'Custom foreground and background colors with live contrast scannability check',
 			'Custom center logo upload with Level H error correction',
-			'Instant PNG download with zero watermarks',
+			'Instant 1024px PNG, vector SVG, and clipboard export with zero watermarks',
 			'Client-side browser generation for complete URL and logo privacy',
 		],
 		creator: {

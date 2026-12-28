@@ -1,10 +1,10 @@
-import { QrCode as QrCodeIcon, Sparkles } from 'lucide-react'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { JsonLd } from '@/components/JsonLd'
-import { QrGenerator } from '@/components/QrGenerator'
+import { QrWorkbench } from '@/components/QrWorkbench'
 import { FaqSection, HowToSection } from '@/components/SeoContent'
 import { SiteFooter } from '@/components/SiteFooter'
+import { StudioHeader } from '@/components/StudioHeader'
 import {
 	buildBreadcrumbJsonLd,
 	buildFaqJsonLd,
@@ -38,22 +38,22 @@ const LOGO_TIPS = [
 	{
 		title: 'Use a square mark or icon',
 		description:
-			'Simple icons, monograms, and square emblems stay sharp at 50x50px in the center. Wide horizontal wordmarks shrink too much to read clearly.',
+			'Simple icons, monograms, and square emblems stay sharp in the center of the QR matrix. Wide horizontal wordmarks shrink too much to read clearly.',
 	},
 	{
 		title: 'Keep strong foreground/background contrast',
 		description:
-			'Dark QR modules on a light background scan fastest across older and newer phone cameras. Avoid low-contrast pastel-on-white combinations.',
+			'Dark QR modules on a light background scan fastest across older and newer phone cameras. Use the live contrast readout to avoid low-contrast palettes.',
 	},
 	{
 		title: 'Rely on Level H error correction',
 		description:
-			'We automatically encode every QR code at Level H (up to 30% redundancy) and clear modules beneath your logo so scanners never get tripped up.',
+			'Every QR code is encoded at Level H (up to 30% redundancy) and clears the modules beneath your logo so scanners never get tripped up.',
 	},
 	{
 		title: 'Test-scan before printing',
 		description:
-			'Open your phone camera and scan the downloaded PNG from a few feet away on both iOS and Android before sending files to print.',
+			'Open your phone camera and scan the downloaded PNG or SVG from a few feet away on both iOS and Android before sending files to print.',
 	},
 ] as const
 
@@ -67,7 +67,7 @@ export default function QrCodeWithLogoPage() {
 		buildHowToJsonLd({
 			name: 'How to Make a Free QR Code with a Logo',
 			description:
-				'Upload a brand logo into a permanent static QR code with Level H error correction and download it as a PNG with no account.',
+				'Upload a brand logo into a permanent static QR code with Level H error correction and download it as a PNG or SVG with no account.',
 			path: PAGE_PATH,
 			steps: LOGO_HOW_TO_STEPS,
 		}),
@@ -79,63 +79,56 @@ export default function QrCodeWithLogoPage() {
 	]
 
 	return (
-		<div className="flex min-h-screen flex-col items-center px-4 py-12 font-[family-name:var(--font-geist-sans)]">
+		<div className="flex min-h-dvh flex-col">
 			<JsonLd data={structuredData} />
+			<StudioHeader />
 
-			<nav
-				aria-label="Breadcrumb"
-				className="mb-6 w-full max-w-4xl text-gray-400 text-sm"
-			>
-				<ol className="flex items-center gap-2">
-					<li>
-						<Link
-							className="text-gray-300 transition-colors hover:text-white hover:underline hover:underline-offset-4"
-							href="/"
+			<main className="mx-auto w-full max-w-5xl flex-1 px-5 py-7 sm:px-8 sm:py-9">
+				<nav
+					aria-label="Breadcrumb"
+					className="mb-4 text-ink-muted text-xs"
+				>
+					<ol className="flex items-center gap-2">
+						<li>
+							<Link
+								className="text-ink-secondary transition-colors hover:text-ink hover:underline hover:underline-offset-4"
+								href="/"
+							>
+								Free QR Code Generator
+							</Link>
+						</li>
+						<li aria-hidden="true">/</li>
+						<li
+							aria-current="page"
+							className="font-medium text-ink"
 						>
-							Free QR Code Generator
-						</Link>
-					</li>
-					<li aria-hidden="true">/</li>
-					<li aria-current="page" className="text-purple-300">
-						QR Code with Logo
-					</li>
-				</ol>
-			</nav>
+							QR Code with Logo
+						</li>
+					</ol>
+				</nav>
 
-			<main className="flex w-full flex-col items-center">
-				<header className="flex flex-col items-center gap-4 text-center">
-					<div className="flex items-center gap-3">
-						<QrCodeIcon
-							aria-hidden="true"
-							className="h-12 w-12 text-purple-400"
-							strokeWidth={2}
-						/>
-						<Sparkles
-							aria-hidden="true"
-							className="h-8 w-8 animate-pulse text-cyan-400"
-						/>
-					</div>
-					<h1 className="bg-gradient-to-r from-purple-400 via-blue-400 to-cyan-400 bg-clip-text font-bold text-4xl text-transparent sm:text-5xl md:text-6xl">
+				<div className="mb-6 max-w-2xl">
+					<h1 className="font-semibold text-2xl text-ink tracking-[-0.025em] sm:text-[1.75rem]">
 						Free QR Code Generator with Logo
 					</h1>
-					<p className="max-w-xl text-gray-300 text-lg">
-						Add your brand logo or icon to the center of a permanent
-						static QR code with automatic Level H error correction.
-						No sign-up, no watermarks, and 100% private in your
+					<p className="mt-1.5 text-ink-secondary text-sm sm:text-[0.9375rem]">
+						Add your brand mark or icon to the center of a permanent
+						static QR code with automatic Level H error
+						correction—no sign-up, no watermarks, 100% local in your
 						browser.
 					</p>
-				</header>
+				</div>
 
-				<QrGenerator />
+				<QrWorkbench />
 
-				<div className="mt-16 flex w-full max-w-4xl flex-col gap-10">
-					<section className="glass rounded-3xl p-6 sm:p-8">
-						<h2 className="font-bold text-2xl text-white sm:text-3xl">
+				<div className="mt-12 flex flex-col gap-6 border-hairline border-t pt-12">
+					<section className="studio-panel rounded-xl p-6 sm:p-8">
+						<h2 className="font-semibold text-ink text-xl tracking-[-0.02em] sm:text-2xl">
 							Best Practices for Scannable Logo QR Codes
 						</h2>
-						<p className="mt-3 text-gray-300 leading-relaxed">
+						<p className="mt-2 max-w-3xl text-ink-secondary text-sm leading-relaxed sm:text-[0.9375rem]">
 							Adding a center logo makes your QR code immediately
-							recognizable and boosts scan trust on packaging,
+							recognizable and builds scan trust on packaging,
 							signage, and business cards. Follow these guidelines
 							so every phone camera locks onto your code
 							instantly:
@@ -143,23 +136,23 @@ export default function QrCodeWithLogoPage() {
 						<ul className="mt-6 grid gap-4 sm:grid-cols-2">
 							{LOGO_TIPS.map((tip) => (
 								<li
-									className="glass rounded-2xl p-5"
+									className="rounded-lg border border-hairline bg-paper/60 p-5"
 									key={tip.title}
 								>
-									<h3 className="font-semibold text-base text-white">
+									<h3 className="font-semibold text-[0.9375rem] text-ink tracking-[-0.01em]">
 										{tip.title}
 									</h3>
-									<p className="mt-2 text-gray-300 text-sm leading-relaxed">
+									<p className="mt-1.5 text-ink-secondary text-sm leading-relaxed">
 										{tip.description}
 									</p>
 								</li>
 							))}
 						</ul>
-						<p className="mt-6 text-gray-300 text-sm">
+						<p className="mt-6 text-ink-secondary text-sm">
 							Need to make sure your printed branded codes never
 							deactivate? Learn how{' '}
 							<Link
-								className="text-purple-300 underline decoration-purple-400/50 underline-offset-4 hover:text-purple-200"
+								className="text-ink underline decoration-hairline-strong underline-offset-4 transition-colors hover:text-accent hover:decoration-accent"
 								href="/permanent-qr-code"
 							>
 								permanent static QR codes avoid expiration traps
