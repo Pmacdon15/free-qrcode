@@ -1,76 +1,64 @@
 # Free QR Code Generator
 
-A simple, free, and user-friendly QR code generator built with Next.js and React. This application allows users to generate and download QR codes for any URL.
+A free, no-login static QR code generator built with Next.js and React, live at [freeqrcode.patmac.ca](https://freeqrcode.patmac.ca). Everything runs in the browser: the content you encode and any logo you upload never leave your device.
 
 ## Features
 
-- **Generate QR Codes**: Enter a URL and instantly generate a QR code.
-- **Upload Logo**: Upload a custom logo to be displayed in the center of the QR code.
-- **Download QR Codes**: Download the generated QR code as a PNG file.
-- **Responsive Design**: Optimized for both desktop and mobile devices.
-- **No Sign-Up Required**: Use the app without any registration.
+- **Live QR preview**: type a URL, email, phone number, Wi-Fi string or plain text and the code updates as you type. Bare domains, emails and phone numbers get a one-click `https://`, `mailto:` or `tel:` suggestion.
+- **Colors with a scannability check**: pick a preset or custom hex colors; a contrast check warns when the code may be hard to scan.
+- **Center logo**: upload a PNG, SVG, JPG or WebP logo. Codes use Level H error correction and clear the modules behind the logo.
+- **Export**: download a 1024 px PNG or a vector SVG, or copy the PNG to the clipboard.
+- **Static and permanent**: the content is encoded directly in the code, with no redirect service, so codes never expire and have no scan limit.
+- **No sign-up**: no account, no watermark.
 
-## Technologies Used
+## Tech stack
 
-- **Next.js**: Framework for building React applications.
-- **React**: JavaScript library for building user interfaces.
-- **Tailwind CSS**: Utility-first CSS framework for styling.
-- **React Icons**: Icon library for React components.
-- **qrcode.react**: Library for generating QR codes.
+- [Next.js](https://nextjs.org) (App Router) and React
+- [Tailwind CSS](https://tailwindcss.com) v4
+- [qrcode.react](https://github.com/zpao/qrcode.react) for QR rendering
+- [lucide-react](https://lucide.dev) icons
+- [Biome](https://biomejs.dev) for linting and formatting
+- [Bun](https://bun.sh) as the package manager
+- Deployed on Vercel with Vercel Analytics and Speed Insights
 
-## Installation
+## Getting started
 
-1. Clone the repository:
 ```bash
-   git clone https://github.com/Pmacdon15/free-qrcode.git
-   cd free-qrcode
-```
-2. Install dependencies:
-```bash
-npm i
-```
-3. Run the Dev server:
-```bash 
-npm run dev
-```
-4. Open your browser and navigate to:
-```bash
-http://localhost:3000
+git clone https://github.com/Pmacdon15/free-qrcode.git
+cd free-qrcode
+bun install
+bun run dev
 ```
 
-## Usage
-1. Enter a URL in the input field.
-2. Click the Generate QR Code button to generate a QR code.
-3. Optionally, upload a logo to be displayed in the center of the QR code.
-4. Click the Download QR Code button to download the QR code as a PNG file.
+Then open http://localhost:3000.
 
-Project Structure
-```bash
-.
-├── src/
-│   ├── app/
-│   │   ├── [layout.tsx](http://_vscodecontentref_/1)       # Root layout component
-│   │   ├── [page.tsx](http://_vscodecontentref_/2)         # Home page component
-│   └── public/              # Public assets (e.g., images)
-├── .next/                   # Next.js build output
-├── .vercel/                 # Vercel deployment configuration
-├── [postcss.config.mjs](http://_vscodecontentref_/3)       # PostCSS configuration
-├── [eslint.config.mjs](http://_vscodecontentref_/4)        # ESLint configuration
-├── [tsconfig.json](http://_vscodecontentref_/5)            # TypeScript configuration
-├── [package.json](http://_vscodecontentref_/6)             # Project dependencies and scripts
-└── [README.md](http://_vscodecontentref_/7)                # Project documentation
-```
 ## Scripts
-- npm run dev: Start the development server.
-- npm run build: Build the project for production.
-- npm run start: Start the production server.
-- npm run lint: Run ESLint to check for code quality issues.
 
-## Deployment
-This project is ready to be deployed on platforms like Vercel. Simply connect your repository to Vercel, and it will handle the deployment process.
+- `bun run dev`: start the development server
+- `bun run build`: build for production (includes the TypeScript check)
+- `bun run start`: serve the production build
+- `bun run lint`: run Biome checks and apply safe and unsafe fixes
+- `bun run format`: format the code with Biome
 
-## Contributing
-Contributions are welcome! Feel free to open an issue or submit a pull request.
+CI (GitHub Actions) runs `biome ci` and a production build on every pull request and push to `main`.
+
+## Project structure
+
+```text
+src/
+├── app/
+│   ├── layout.tsx                # Root layout and site-wide metadata
+│   ├── page.tsx                  # Home page (the generator)
+│   ├── qr-code-with-logo/        # Landing page: QR codes with a logo
+│   ├── permanent-qr-code/        # Landing page: permanent static QR codes
+│   ├── opengraph-image.tsx       # Generated social images
+│   ├── twitter-image.tsx
+│   ├── manifest.ts, robots.ts, sitemap.ts
+│   └── globals.css
+├── components/                   # Generator UI and page sections
+└── lib/                          # Color, input detection, export and SEO helpers
+```
 
 ## License
-This project is licensed under the MIT License.
+
+MIT. See [LICENSE](LICENSE).
